@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../encounter_ble/presentation/ble_encounter_page.dart';
 import '../haptics/context/haptics_feature.dart';
 import 'widgets/experiment_card.dart';
 
@@ -29,6 +31,17 @@ final class HomePage extends StatelessWidget {
               MaterialPageRoute<void>(builder: (_) => const HapticsFeature()),
             ),
           ),
+          if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+            ExperimentCard(
+              title: 'BLEすれ違い測定',
+              description: '近くの端末とのID交換を測定',
+              icon: Icons.bluetooth_searching_rounded,
+              onTap: () => Navigator.of(context).push<void>(
+                MaterialPageRoute<void>(
+                  builder: (_) => const BleEncounterPage(),
+                ),
+              ),
+            ),
         ],
       ),
     );
