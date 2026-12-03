@@ -14,6 +14,11 @@
 
 こと。
 
+## 実装済みの実験
+
+- **Haptics** — 振動・触覚フィードバックの比較
+- **BLEすれ違い測定** — Android 12以降で近くの端末とのID交換を測定する。[導入と測定手順](docs/experiments/encounter-ble/README.md)
+
 ---
 
 ## 想定用途
